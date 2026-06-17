@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E4D5C">
+<title>Samos Rehberi · Özgür & Özge · 11–14 Temmuz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E9; --card:#FCFAF3; --ink:#11343E; --ink-soft:#46626A;
+    --sea:#1E7A93; --sea-deep:#0E4D5C; --sun:#E3A53A; --coral:#D9583F; --olive:#6E7B4E;
+    --line:rgba(17,52,62,.13); --line-strong:rgba(17,52,62,.28);
+    --shadow:0 6px 22px rgba(14,77,92,.10), 0 1px 3px rgba(14,77,92,.08);
+    --maxw:540px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.5; padding-bottom:84px;
+    background-image:radial-gradient(circle at 18% 0%, rgba(30,122,147,.06), transparent 42%),radial-gradient(circle at 90% 8%, rgba(227,165,58,.08), transparent 38%);
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:linear-gradient(145deg,var(--sea-deep),var(--sea));
+    color:#fff;border-bottom:3px solid var(--sun);
+    box-shadow:0 4px 18px rgba(14,77,92,.28);
+  }
+  .head-inner{max-width:var(--maxw);margin:0 auto;padding:12px 16px 13px;
+    display:flex;align-items:center;gap:13px}
+  .sun-badge{flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+    background:radial-gradient(circle at 38% 35%,#FCD877,var(--sun) 62%,#C98A22);
+    box-shadow:0 0 0 4px rgba(252,216,119,.18);position:relative}
+  .sun-badge::after{content:"";position:absolute;inset:11px;border-radius:50%;
+    border:1.5px dashed rgba(17,52,62,.32)}
+  .head-titles{flex:1;min-width:0}
+  .kicker{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:#BFE6EF;margin:0 0 1px}
+  h1.brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:25px;
+    line-height:1;margin:0;letter-spacing:.5px}
+  .brand small{font-size:12px;font-family:"DM Sans";font-weight:500;color:#DCEEF2;
+    display:block;letter-spacing:.04em;margin-top:3px}
+  .count-chip{flex:0 0 auto;text-align:center;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:6px 9px;min-width:58px}
+  .count-num{font-family:"Fraunces",serif;font-weight:700;font-size:21px;line-height:1;display:block}
+  .count-lbl{font-family:"Space Mono",monospace;font-size:8.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:#CFE9EF;display:block;margin-top:2px}
+
+  /* ---------- VIEWS ---------- */
+  main{padding-top:18px}
+  .view{display:none;animation:fade .35s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  .view-intro{margin:2px 0 16px}
+  .eyebrow{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--sea);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--sun)}
+  h2.view-title{font-family:"Fraunces",serif;font-weight:600;font-size:27px;line-height:1.05;margin:0 0 6px}
+  .view-sub{color:var(--ink-soft);font-size:14px;margin:0}
+
+  /* meander divider */
+  .meander{height:11px;width:100%;margin:20px 0;opacity:.5;
+    background-size:22px 11px;background-repeat:repeat-x;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11' viewBox='0 0 22 11'%3E%3Cpath d='M0 8h4V3h7v5h4V3h7' fill='none' stroke='%231E7A93' stroke-width='1.4'/%3E%3C/svg%3E")}
+
+  /* ---------- DAY (program) ---------- */
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .day-head{display:flex;align-items:center;gap:12px;padding:14px 15px;
+    cursor:pointer;user-select:none;background:linear-gradient(100deg,rgba(30,122,147,.07),transparent)}
+  .day-no{flex:0 0 auto;width:38px;height:38px;border-radius:11px;
+    background:var(--sea-deep);color:#fff;font-family:"Fraunces",serif;font-weight:700;
+    font-size:18px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 8px rgba(14,77,92,.3)}
+  .day-no.arrive{background:var(--coral)} .day-no.depart{background:var(--sun);color:var(--ink)}
+  .day-meta{flex:1;min-width:0}
+  .day-date{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--sea);margin:0 0 1px}
+  .day-title{font-family:"Fraunces",serif;font-weight:600;font-size:17px;margin:0;line-height:1.15}
+  .chev{flex:0 0 auto;color:var(--ink-soft);transition:transform .3s;font-size:13px}
+  .day.open .chev{transform:rotate(90deg)}
+  .day-body{display:none;padding:2px 15px 8px}
+  .day.open .day-body{display:block}
+  .day-theme{font-size:13px;color:var(--ink-soft);font-style:italic;
+    margin:0 0 10px;padding:8px 11px;background:rgba(227,165,58,.1);
+    border-left:3px solid var(--sun);border-radius:0 8px 8px 0}
+
+  .step{display:flex;gap:11px;padding:10px 0;border-top:1px dashed var(--line)}
+  .step:first-of-type{border-top:none}
+  .step-time{flex:0 0 52px;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;
+    color:var(--sea-deep);padding-top:3px;letter-spacing:.02em}
+  .step-body{flex:1;min-width:0}
+  .step-title{font-weight:700;font-size:14.5px;margin:0 0 2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .step-desc{font-size:13.5px;color:var(--ink-soft);margin:0}
+  .tag{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 7px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .tag.swim{background:rgba(30,122,147,.14);color:var(--sea-deep)}
+  .tag.eat{background:rgba(217,88,63,.13);color:var(--coral)}
+  .tag.see{background:rgba(110,123,78,.16);color:var(--olive)}
+  .tag.move{background:rgba(17,52,62,.09);color:var(--ink-soft)}
+  .tag.star{background:var(--sun);color:var(--ink)}
+
+  /* ---------- PLACE CARDS ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;margin-bottom:15px;box-shadow:var(--shadow)}
+  .card-banner{height:128px;position:relative;display:flex;align-items:flex-end;
+    background:linear-gradient(135deg,var(--sea),var(--sea-deep))}
+  .card-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card-banner.beach{background:linear-gradient(135deg,#2F9CB8,#0E4D5C)}
+  .card-banner.food{background:linear-gradient(135deg,#E8B65A,#C98A22)}
+  .card-banner.foodm{background:linear-gradient(135deg,#E5765E,#B23F2C)}
+  .card-banner.cafe{background:linear-gradient(135deg,#869562,#566042)}
+  .card-banner.town{background:linear-gradient(135deg,#2A6E7E,#11343E)}
+  .card-emoji{position:absolute;top:12px;left:14px;font-size:30px;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:2}
+  .card-rate{position:absolute;top:12px;right:12px;z-index:2;
+    background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:12px;
+    padding:3px 9px;border-radius:20px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .card-name-ov{position:relative;z-index:2;width:100%;padding:26px 14px 11px;color:#fff;
+    background:linear-gradient(transparent,rgba(8,40,48,.82))}
+  .card-name-ov h3{font-family:"Fraunces",serif;font-weight:600;font-size:19px;margin:0;line-height:1.1}
+  .card-name-ov .where{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:#CDE8EE;margin-top:3px;display:block}
+  .badge-must{position:absolute;z-index:3;top:12px;right:12px;background:var(--sun);color:var(--ink);
+    font-family:"Space Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.1em;
+    padding:4px 8px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .card-pad{padding:13px 15px 15px}
+  .card-desc{font-size:14px;color:var(--ink);margin:0 0 11px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+  .fact{font-family:"Space Mono",monospace;font-size:10.5px;background:rgba(30,122,147,.09);
+    color:var(--sea-deep);border:1px solid rgba(30,122,147,.18);border-radius:7px;padding:3px 8px;
+    display:flex;align-items:center;gap:4px}
+  .note-line{font-size:13px;color:var(--ink-soft);margin:0 0 8px;padding-left:20px;position:relative;line-height:1.45}
+  .note-line::before{position:absolute;left:0;top:0}
+  .note-line.tip::before{content:"💡"}
+  .note-line.alt::before{content:"🔄"}
+  .note-line.warn::before{content:"⚠️"}
+  .note-line.warn{color:var(--coral);font-weight:500}
+  .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{flex:1;min-width:120px;text-align:center;text-decoration:none;font-weight:700;font-size:13px;
+    padding:11px 12px;border-radius:11px;border:none;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,box-shadow .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-map{background:var(--sea-deep);color:#fff;box-shadow:0 3px 9px rgba(14,77,92,.3)}
+  .btn-call{background:#fff;color:var(--sea-deep);border:1.5px solid var(--sea)}
+  .btn-done{flex:0 0 auto;min-width:48px;background:#fff;border:1.5px solid var(--line-strong);color:var(--ink-soft)}
+  .btn-done.on{background:var(--olive);border-color:var(--olive);color:#fff}
+
+  /* category filter pills */
+  .pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;-webkit-overflow-scrolling:touch}
+  .pill{flex:0 0 auto;font-size:13px;font-weight:700;padding:7px 14px;border-radius:22px;
+    border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-soft);cursor:pointer;
+    font-family:inherit;white-space:nowrap;transition:.18s}
+  .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .warn-box{background:rgba(217,88,63,.08);border:1px solid rgba(217,88,63,.3);
+    border-radius:14px;padding:14px 15px;margin-bottom:15px}
+  .warn-box h4{font-family:"Fraunces",serif;font-weight:600;font-size:16px;margin:0 0 8px;
+    color:var(--coral);display:flex;align-items:center;gap:7px}
+  .warn-box p{font-size:13.5px;color:var(--ink);margin:0 0 7px}
+  .warn-box p:last-child{margin:0} .warn-box b{color:var(--coral)}
+
+  /* ---------- MAP ---------- */
+  .map-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 12px 10px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+  .map-svg{width:100%;height:auto;display:block;border-radius:11px;background:linear-gradient(180deg,#9FD4DE,#5FAFC0)}
+  .legend{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+  .leg{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-soft);font-weight:500}
+  .leg i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .map-note{font-size:11.5px;color:var(--ink-soft);text-align:center;margin:9px 4px 0;font-style:italic}
+
+  .region-h{font-family:"Fraunces",serif;font-weight:600;font-size:17px;margin:20px 0 9px;
+    display:flex;align-items:center;gap:9px;color:var(--sea-deep)}
+  .region-h::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun)}
+  .pin-row{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:inherit;
+    box-shadow:0 1px 4px rgba(14,77,92,.06);transition:transform .12s}
+  .pin-row:active{transform:scale(.985)}
+  .pin-dot{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;
+    justify-content:center;font-size:15px;color:#fff}
+  .pin-info{flex:1;min-width:0}
+  .pin-name{font-weight:700;font-size:14px;margin:0;line-height:1.2}
+  .pin-sub{font-size:11.5px;color:var(--ink-soft);margin:1px 0 0}
+  .pin-go{flex:0 0 auto;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;
+    color:var(--sea-deep);background:rgba(30,122,147,.1);padding:6px 9px;border-radius:8px}
+
+  /* ---------- INFO / CHECKLIST ---------- */
+  .info-block{background:var(--card);border:1px solid var(--line);border-radius:15px;
+    padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .info-block h4{font-family:"Fraunces",serif;font-weight:600;font-size:16.5px;margin:0 0 10px;
+    display:flex;align-items:center;gap:8px}
+  .info-row{display:flex;gap:10px;font-size:13.5px;padding:6px 0;border-top:1px dashed var(--line);color:var(--ink)}
+  .info-row:first-of-type{border-top:none}
+  .info-row b{flex:0 0 88px;color:var(--sea-deep);font-weight:700}
+  .info-row span{flex:1;color:var(--ink-soft)}
+  .check{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-top:1px dashed var(--line);cursor:pointer}
+  .check:first-of-type{border-top:none}
+  .check-box{flex:0 0 auto;width:23px;height:23px;border-radius:7px;border:2px solid var(--line-strong);
+    background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;
+    transition:.18s;margin-top:1px}
+  .check.on .check-box{background:var(--olive);border-color:var(--olive)}
+  .check-txt{flex:1;font-size:14px;line-height:1.35}
+  .check.on .check-txt{text-decoration:line-through;color:var(--ink-soft)}
+  .check-txt small{display:block;font-size:12px;color:var(--ink-soft);font-weight:400;margin-top:1px;text-decoration:none}
+
+  .notes-area{width:100%;min-height:96px;border:1px solid var(--line-strong);border-radius:12px;
+    padding:12px;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;resize:vertical;line-height:1.5}
+  .notes-area:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(30,122,147,.13)}
+  .saved-tip{font-size:11.5px;color:var(--olive);margin:6px 2px 0;font-family:"Space Mono",monospace}
+
+  .uzo-card{background:linear-gradient(135deg,var(--sea-deep),#0a3b47);color:#fff;border-radius:15px;
+    padding:15px 16px;margin-bottom:14px}
+  .uzo-card h4{font-family:"Fraunces",serif;font-size:16px;margin:0 0 7px;color:#FCD877}
+  .uzo-card p{font-size:13.5px;margin:0;color:#DCEEF2;line-height:1.5}
+  .uzo-card b{color:#fff}
+
+  footer{max-width:var(--maxw);margin:0 auto;padding:18px 16px 6px;text-align:center;
+    color:var(--ink-soft);font-size:12px}
+  footer .heart{color:var(--coral)}
+
+  /* ---------- BOTTOM NAV ---------- */
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(252,250,243,.97);
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    box-shadow:0 -4px 18px rgba(14,77,92,.1);padding-bottom:env(safe-area-inset-bottom)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;display:flex}
+  .nav-btn{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;
+    padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--ink-soft);transition:color .15s}
+  .nav-btn .ic{font-size:20px;line-height:1;filter:grayscale(.4);opacity:.7;transition:.15s}
+  .nav-btn .lb{font-size:10px;font-weight:700;letter-spacing:.01em}
+  .nav-btn.on{color:var(--sea-deep)}
+  .nav-btn.on .ic{filter:none;opacity:1;transform:translateY(-1px)}
+  .nav-btn.on .lb{color:var(--sea-deep)}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  @media (min-width:560px){ .card-banner{height:150px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="sun-badge" aria-hidden="true"></div>
+    <div class="head-titles">
+      <p class="kicker">Ege · Yunanistan</p>
+      <h1 class="brand">SAMOS<small>Özgür &amp; Özge · 11–14 Temmuz 2026</small></h1>
+    </div>
+    <div class="count-chip" id="countChip">
+      <span class="count-num" id="countNum">–</span>
+      <span class="count-lbl" id="countLbl">gün</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ===== PROGRAM ===== -->
+  <section class="view active" id="v-program">
+    <div class="view-intro">
+      <p class="eyebrow">4 gün · 3 gece</p>
+      <h2 class="view-title">Günlük Program</h2>
+      <p class="view-sub">Üs: Pythagorion (güney). 1. gün dinlenme (Özge gece uçuşu), 2. gün kuzey turu. Bir güne dokun, aç-kapat.</p>
+    </div>
+    <div id="daysHost"></div>
+    <div class="meander"></div>
+    <p class="view-sub" style="text-align:center">Rota fikri 3 gezginin videolarından + saha notlarından süzüldü.<br>İyi tatiller. 💙</p>
+  </section>
+
+  <!-- ===== PLAJLAR ===== -->
+  <section class="view" id="v-plaj">
+    <div class="view-intro">
+      <p class="eyebrow">Deniz</p>
+      <h2 class="view-title">Plajlar</h2>
+      <p class="view-sub">Sıcakta sabah erken git, şezlonglar öğlene dolar. Rüzgârlı (meltemi) günlerde güney/doğu plajları daha korunaklı.</p>
+    </div>
+    <div class="pills" id="plajPills"></div>
+    <div id="plajHost"></div>
+  </section>
+
+  <!-- ===== YEMEK ===== -->
+  <section class="view" id="v-yemek">
+    <div class="view-intro">
+      <p class="eyebrow">Sofra</p>
+      <h2 class="view-title">Yemek &amp; Kafe</h2>
+      <p class="view-sub">⭐ olanlar gezginlerin tekrar tekrar döndüğü yerler. Popüler tavernalara rezervasyon şart.</p>
+    </div>
+    <div class="warn-box">
+      <h4>⚠️ Kaçının</h4>
+      <p><b>Pythagorion'da deniz kenarı isimsiz pahalı taverna</b> — minik porsiyon, 16€'ya minicik ahtapot bacağı, lezzetsiz. Liman kenarında "ilk gördüğüne" oturma.</p>
+      <p><b>Trata (Kokkari)</b> — el değiştirmiş, servis yavaş, şezlongu pahalı (15–20€).</p>
+    </div>
+    <div class="pills" id="yemekPills"></div>
+    <div id="yemekHost"></div>
+    <div class="uzo-card">
+      <h4>🥃 Uzo notu</h4>
+      <p>Yerel uzo <b>Francesco</b> — burada zor bulunur, %46'lık daha aromalı. Servis sırası rakının tersi: <b>önce buz, sonra su.</b> Hesap sonu bazı yerlerde ikram Samos şarabı gelir.</p>
+    </div>
+  </section>
+
+  <!-- ===== HARITA ===== -->
+  <section class="view" id="v-harita">
+    <div class="view-intro">
+      <p class="eyebrow">Yön</p>
+      <h2 class="view-title">Harita</h2>
+      <p class="view-sub">Şematik genel görünüm + her yere "yol tarifi". Telefonda Google Maps'e <b>Samos çevrimdışı haritasını</b> önceden indir; butonlar internetsiz de çalışır.</p>
+    </div>
+    <div class="map-card">
+      <svg class="map-svg" id="islandMap" viewBox="0 0 900 320" role="img" aria-label="Samos şematik harita"></svg>
+      <div class="legend">
+        <span class="leg"><i style="background:#D9583F"></i>Üs / Kasaba</span>
+        <span class="leg"><i style="background:#1E7A93"></i>Plaj</span>
+        <span class="leg"><i style="background:#E3A53A"></i>Yemek</span>
+        <span class="leg"><i style="background:#6E7B4E"></i>Köy / Antik</span>
+      </div>
+      <p class="map-note">Konumlar gerçek koordinatlara göre yerleştirildi; kıyı çizgisi şematiktir.</p>
+    </div>
+    <div id="pinHost"></div>
+  </section>
+
+  <!-- ===== BİLGİ ===== -->
+  <section class="view" id="v-bilgi">
+    <div class="view-intro">
+      <p class="eyebrow">Hazırlık</p>
+      <h2 class="view-title">Bilgi &amp; Notlar</h2>
+      <p class="view-sub">İşaretler ve notlar telefonunda kaydolur (aynı cihazda açtığında durur).</p>
+    </div>
+
+    <div class="info-block">
+      <h4>⛴ Feribot</h4>
+      <div class="info-row"><b>Gidiş</b><span>11 Tem Cmt · 08:00 → 09:00 · Sığacık Teos Marina → Vathy (İDO biletini 11 Tem'e göre al!)</span></div>
+      <div class="info-row"><b>Dönüş</b><span>14 Tem Salı · 17:00 → 18:00 · Vathy → Sığacık</span></div>
+      <div class="info-row"><b>Gidişte</b><span>Sığacık'ta ~06:30'da ol — pasaport + check-in süresi var</span></div>
+      <div class="info-row"><b>Dönüşte</b><span>Vathy limanında en geç 15:30–16:00'da ol; pasaport yavaş olabiliyor</span></div>
+    </div>
+
+    <div class="info-block">
+      <h4>🚗 Araba &amp; navigasyon</h4>
+      <div class="info-row"><b>Firma</b><span>Aramis — Vathy limanının tam karşısı. Teslim & iade aynı yer</span></div>
+      <div class="info-row"><b>Çevrimdışı</b><span>Google/Apple Maps'e Samos haritasını indir — internetsiz sesli yön verir</span></div>
+      <div class="info-row"><b>Park</b><span>Genelde bedava (arka sokak), bazı yerde 5€</span></div>
+      <div class="info-row"><b>Pasaport</b><span>Geçerlilik dönüşten 90+ gün; kapı vizesini feribot başvurusunda hallet</span></div>
+    </div>
+
+    <div class="info-block">
+      <h4>✅ Yapılacaklar</h4>
+      <div id="checkHost"></div>
+    </div>
+
+    <div class="info-block">
+      <h4>📝 Ortak notlar</h4>
+      <textarea class="notes-area" id="notes" placeholder="Rezervasyon saatleri, beğendiğiniz yerler, alışveriş listesi…&#10;(Bal, Muscat şarabı, zeytinyağı, deri sandalet…)"></textarea>
+      <p class="saved-tip" id="savedTip">otomatik kaydedilir</p>
+    </div>
+
+    <div class="info-block" style="background:linear-gradient(135deg,rgba(227,165,58,.12),rgba(30,122,147,.08))">
+      <h4>🛍 Alışveriş kısa listesi</h4>
+      <div class="info-row"><b>Vathy</b><span>Samos Muscat tatlı şarabı, kekik balı, zeytinyağı, deri sandalet</span></div>
+      <div class="info-row"><b>Pythagorion</b><span>B Bazaar: yerel şarap & konserve · seramik · Pisagor adalet kupası</span></div>
+      <div class="info-row"><b>Manolates</b><span>El yapımı seramik (kupa ~5€, tabak 10–12€)</span></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <p>Samos rehberi · Özgür &amp; Özge için hazırlandı <span class="heart">♥</span><br>
+  <span style="font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em">KEYİFLİ BİR HAFTA SONU</span></p>
+</footer>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn on" data-v="program"><span class="ic">📅</span><span class="lb">Program</span></button>
+    <button class="nav-btn" data-v="plaj"><span class="ic">🏖️</span><span class="lb">Plajlar</span></button>
+    <button class="nav-btn" data-v="yemek"><span class="ic">🍽️</span><span class="lb">Yemek</span></button>
+    <button class="nav-btn" data-v="harita"><span class="ic">🗺️</span><span class="lb">Harita</span></button>
+    <button class="nav-btn" data-v="bilgi"><span class="ic">📔</span><span class="lb">Bilgi</span></button>
+  </div>
+</nav>
+
+<script>
+/* ---------- safe storage (works offline when downloaded; no-ops in sandbox) ---------- */
+const store = (() => {
+  let ok = false; try { localStorage.setItem("_t","1"); localStorage.removeItem("_t"); ok = true; } catch(e){}
+  const mem = {};
+  return {
+    get:(k)=>{ try { return ok ? localStorage.getItem(k) : (mem[k]??null);} catch(e){ return mem[k]??null; } },
+    set:(k,v)=>{ try { ok ? localStorage.setItem(k,v) : (mem[k]=v);} catch(e){ mem[k]=v; } }
+  };
+})();
+
+/* ---------- DATA ---------- */
+const PHOTO = {
+  kokkari:"https://lh3.googleusercontent.com/place-photos/AJRVUZOS69sRJ_27j6Q6-qmk96zPLgBsSqxwj1nq93_-qmlXdPYtVNmd1wlbFdceI3rkb_DEqsMVa0hsaugNa2fy8GalYX8eFbfWKNhAb8GpzCW75qzA44DDMqsw04S5NfBmmQj3Q-fQx1htM85z=s4800-w800-h600",
+  tsamadou:"https://lh3.googleusercontent.com/place-photos/AJRVUZNAeGXhv9eBZIkj_xzN_2B1wmQZ0kwa5UeTCiTvTyhlSiPxJAhN9784e38j84EQC8Xhuo2-Gi5uwmRmXRyhZLk0WmhlZAKGc-yiQtWjfTvwGmxXqB7KVDeCrhEL4-oL5eu_VDko1bw3-Jcafd4=s4800-w800-h600",
+  pythagorion:"https://lh3.googleusercontent.com/place-photos/AJRVUZOpumE8UH1EvvPyaBVR8RNXwzkGuDW1eCohi0-HH8mIs5KcK7QNqaLVmojlBQaMehWxOIja_8weS3Gl5TVIo3sigPyq-_upCr2e62g031XIRA310v20BogmJ3x8IXyFW0O5awyZyZP5Lv85xQ=s4800-w800-h600",
+  vathy:"https://lh3.googleusercontent.com/place-photos/AJRVUZNYgyHJkrdA5_SQzBdm_TclY6XnoUbuQ1jluRPj9qEdXZ59M9w7PugueJRvw8DWA7yiHjUSE7HH-BlIiRv_1jdbcB1LOK323UOweX7DKjqeQwt68PJfMecCem8W1dM2HcoLCcArU2JgR1sS=s4800-w800-h600",
+  manolates:"https://lh3.googleusercontent.com/place-photos/AJRVUZOy8uxOp9V6ghBW4PWqtJY4h3pxH7QN1A-VZUQxDvlPINY_ZPsSwkhlcv0eoceSS5VZXkwrOPue5yX-PBnb_EjBhpsyeoWETEZVGD_l21b2wEBSDJ3ms_vGHzzeYDaCpnufhoscEpDo1zlU=s4800-w800-h600",
+  heraion:"https://lh3.googleusercontent.com/place-photos/AJRVUZO-Qku0Jl8hbA8DW1mR9i6gaqzyz-kULytWajJRe_SakoOQhvklBbp3w3HWz3hIywYvEPZCdDYRf1urVo0Rdo9E_wcMv2CC9Uj9SPbK4Z1yratHOjGs1LO01AEDOppgPiJd4WOjAeJhhg44C2A=s4800-w800-h600"
+};
+
+const days = [
+  { no:1, kind:"arrive", dow:"CUMARTESİ · 11 TEMMUZ", title:"Geliş & Pythagorion'a yerleş",
+    theme:"Özge gece uçuşundan yorgun gelecek — bugün dinlenme günü. Yerleş, kasabayı tanı, şekerleme yap.",
+    steps:[
+      {t:"01:20",tag:"move",ti:"Özge İzmir'e (ADB) iniyor",d:"Şanlıurfa'dan gece uçuşu. Havaalanından Sığacık'a ~50 dk. İstersen marina yakınında birkaç saat dinlen."},
+      {t:"~07:00",tag:"move",ti:"Sığacık Teos Marina",d:"Pasaport + check-in için erken ol. 08:00 feribot → 09:00 Vathy. (İDO biletini 11 Temmuz'a göre al!)"},
+      {t:"09:00",tag:"move",ti:"Vathy — araç (Aramis)",d:"Limanın karşısından arabayı al, Pythagorion'a sür (~25 dk). Otele yerleş, biraz uyu."},
+      {t:"Öğleden sonra",tag:"see",ti:"Pythagorion + ilk yüzme",d:"Hafif tempo: meşhur börekçi, Blue Street, otel/kasaba plajında serinleme. Güney korunaklı = deniz durgun."},
+      {t:"Akşam",tag:"eat",ti:"Pythagorion limanı",d:"Liman kenarında ilk Yunan sofrası + Samos uzosu (Francesco). Erken yat, yarın tur var."}
+    ]},
+  { no:2, kind:"", dow:"PAZAR · 12 TEMMUZ", title:"Kuzey turu (tek büyük gün)",
+    theme:"Dinlendiniz, şimdi gezi: kuzeyin turkuaz koyları, favori taverna, seramik.",
+    steps:[
+      {t:"10:00",tag:"swim",ti:"Tsamadou (kuzey, ~45 dk)",d:"Adanın ikonik turkuaz koyu. Çakıllı — su ayakkabısı şart. Sağ uç çıplaklar, sol/orta normal."},
+      {t:"Öğle",tag:"star",ti:"Aiolos ⭐ (favori taverna)",d:"Kendi plajında yüz + güneşte kurutulmuş ızgara ahtapot + deniz mahsullü linguine. Rezervasyon: +30 698 070 3834."},
+      {t:"İkindi",tag:"see",ti:"Manolates — seramik",d:"Dağ köyü, el yapımı seramik (Özge için ideal), adalet kupaları. Girişte otopark, içeri yürüyerek."},
+      {t:"Akşam",tag:"eat",ti:"Kokkari'de dön",d:"Beer Taverna (geleneksel, uygun) + Face Cafe çilekli mojito. Sonra güneye dönüş (~45 dk)."}
+    ]},
+  { no:3, kind:"", dow:"PAZARTESİ · 13 TEMMUZ", title:"Antik güney + canlı müzik",
+    theme:"Sana özel gün: antik mühendislik + akşam Vathy'de sirtaki. Hepsi üsse yakın.",
+    steps:[
+      {t:"Sabah",tag:"star",ti:"Eupalinos Tüneli ⭐ (sana özel)",d:"MÖ 6. yy, iki uçtan kazılıp ortada buluşan ~1 km su tüneli — antik jeodezi harikası. Bir harita mühendisi olarak burayı kaçırma. Otele yakın."},
+      {t:"Öğle",tag:"see",ti:"Heraion (UNESCO)",d:"Hera Tapınağı, Eupalinos'un yanında. Salı kapalı — bugün ideal. 08:30–15:30, ~10€."},
+      {t:"İkindi",tag:"swim",ti:"Otelde dinlenme",d:"Öğleden sonra havuz/koy + spa keyfi. Akşama enerji topla."},
+      {t:"Akşam",tag:"star",ti:"Yennis Özar (Vathy) ⭐",d:"Sarımsaklı karides, şarap soslu ahtapot. Pzt CANLI MÜZİK + sirtaki — bugün denk geliyor. Vathy ~25 dk, dönüş de ~25 dk. Rezervasyon şart."}
+    ]},
+  { no:4, kind:"depart", dow:"SALI · 14 TEMMUZ", title:"Şarap müzesi + dönüş",
+    theme:"Acele yok. Son bir yüzme, Vathy'de şarap & alışveriş, sonra feribot. (Özge yarın 09:55 İzmir'den uçuyor.)",
+    steps:[
+      {t:"Sabah",tag:"swim",ti:"Otelde son sabah / Psili Ammos",d:"Çıkıştan önce son yüzme + kahve. Enerjin varsa kumlu Psili Ammos (~15 dk)."},
+      {t:"~12:00",tag:"move",ti:"Vathy'ye sür (~25 dk)",d:"Vathy'de öğle + alışveriş: Muscat şarabı, bal, zeytinyağı, deri sandalet."},
+      {t:"14:00",tag:"see",ti:"Samos Şarap Müzesi",d:"5€ = 3 çeşit Samos şarabı tadımı. Salı açık 10–16:30. Limana 5 dk."},
+      {t:"16:00",tag:"move",ti:"Vathy Limanı",d:"Arabayı Aramis'e teslim et, pasaport. 17:00 feribot → 18:00 Sığacık → İzmir."}
+    ]}
+];
+
+const beaches = [
+  { key:"best", cat:"beach", emoji:"🏝️", name:"Psili Ammos (Doğu)", where:"Dilek tarafı · güneydoğu", rate:"4.6",
+    img:null, lat:37.7078, lng:27.0175,
+    desc:"Dinlenme için adanın en iyisi: ince kum, dalgasız, çok sığ — karşıda Türkiye sahili görünür.",
+    facts:["💶 Şezlong 6–8€","🌊 Sığ & dalgasız","🅿️ Arka sokak bedava"],
+    tips:["Kokkari'den ~45 dk; geçişe değer.","Plajda öğle yemeği var (musakka iyi)."],
+    warn:["Haritada İKİ 'Psili Ammos' çıkar — bu DOĞU/Dilek tarafındaki doğrusu. Batıdaki değil."] },
+  { key:"best", cat:"beach", emoji:"⛵", name:"Posidonio koyu", where:"Güneydoğu uç", rate:"4.4",
+    img:null, lat:37.7131, lng:27.0580,
+    desc:"Sakin, kumlu, tekneci favorisi küçük koy. Psili Ammos'a ~10 dk — ikinci durak.",
+    facts:["🌊 Sığ & sakin","🍝 Plaj tavernası"],
+    tips:["Plaj tavernasının deniz mahsullü linguine'si çok iyi."],
+    warn:["İki Posidonio var; haritada doğrusunu seç."] },
+  { key:"kuzey", cat:"beach", emoji:"💎", name:"Tsamadou", where:"Kuzey · Kokkari 5 dk", rate:"4.6",
+    img:PHOTO.tsamadou, lat:37.7859, lng:26.8727,
+    desc:"Su bembeyaz berrak, ada ikonu. Çakıl taşlı, genelde dalgalı; su biraz serin.",
+    facts:["💶 2 şezlong+şemsiye ~10€","👟 Deniz ayakkabısı şart"],
+    tips:["Ortadaki 'Paradise' en sakin yakası.","En uçta Navagos beach club — güzel brunch, üstte havuz."],
+    warn:["Sağ taraf çıplaklar plajı; sol/orta normal."] },
+  { key:"kuzey", cat:"beach", emoji:"🍋", name:"Lemonakia", where:"Kuzey · Kokkari yakını", rate:"4.5",
+    img:null, lat:37.7846, lng:26.8800,
+    desc:"Tsamadou'nun komşusu — güzel ama daha rüzgârlı, su daha derin.",
+    facts:["💶 Şezlong 4–6€","☕ Brunch/espresso"],
+    tips:["Tembel bir gün için Kokkari'ye en yakın alternatif."], warn:[] },
+  { key:"kuzey", cat:"beach", emoji:"🪨", name:"Dimorakia", where:"Kokkari hemen ardı", rate:"4.4",
+    img:null, lat:37.7820, lng:26.8980,
+    desc:"Eğlenceli küçük koy, taşlık. Self-servis bar (tost, burger, dondurma).",
+    facts:["🆓 Üstteki masalar bedava","🍔 Self-servis"],
+    tips:["Sadece yiyip içtiğini ödüyorsun, masa parası yok."], warn:[] },
+  { key:"bati", cat:"beach", emoji:"💞", name:"Potami (Aşıklar plajı)", where:"Batı · Karlovasi", rate:"4.6",
+    img:null, lat:37.7920, lng:26.6700,
+    desc:"Kalp şeklinde olduğu için 'Aşıklar plajı'. Paleo köyüne 5 dk.",
+    facts:["🚗 Uzak (batı uç)","🌿 Doğal"],
+    tips:["Sadece batıya geçersen mantıklı; programda zorunlu değil."], warn:[] }
+];
+
+const food = [
+  { key:"must", cat:"foodm", must:true, emoji:"🐙", name:"Aiolos", where:"Agios Konstantinos · kuzey", rate:"4.6",
+    lat:37.8084, lng:26.8161, phone:"+306980703834",
+    desc:"Gezginlerin her seferinde döndüğü 1 numara. Kendi plajı var: önce yüz, sonra uzun bir öğle.",
+    facts:["🐙 Güneşte kurutulmuş ahtapot","🍝 Deniz mahsullü linguine","🆓 Şezlong (yersen)"],
+    tips:["Samos ortalamasından uygun.","Akşam gidilecekse rezervasyon şart."], warn:[] },
+  { key:"must", cat:"foodm", must:true, emoji:"🎶", name:"Yennis Özar", where:"Vathy merkez", rate:"4.5",
+    lat:37.7520, lng:26.9760, phone:null,
+    desc:"Denize paralel arka sokakta yerel taverna. Kokkari/Pythagorion'dan ucuz.",
+    facts:["🦐 Sarımsaklı karides","🐙 Şarap soslu ahtapot","🎵 Pzt & Çrş canlı müzik"],
+    tips:["Pazartesi (4. gün) sirtaki var — rezervasyon şart!"], warn:[] },
+  { key:"good", cat:"food", emoji:"🍺", name:"Beer Taverna", where:"Kokkari", rate:"4.5",
+    lat:37.7775, lng:26.8905, phone:null,
+    desc:"Geleneksel yemekler, fetalı börek, saganaki, et. İzleyici tavsiyesiyle gidip çok beğenmişler.",
+    facts:["💶 Uygun fiyat","🧀 Fetalı börek"], tips:["Kokkari ortalamasının altında."], warn:[] },
+  { key:"good", cat:"food", emoji:"🥗", name:"Akamatra", where:"Paleo köyü · Karlovasi", rate:"4.7",
+    lat:37.7905, lng:26.7050, phone:null,
+    desc:"Dako salatası 'dünyanın 1. salatası' seçilmiş. Köfte (%100 dana), suvlaki. Ağaç altı, sakin.",
+    facts:["🥗 Ödüllü dako salata","🌳 Ağaç altı"], tips:["Araç giremiyor, yürüyerek giriliyor."],
+    warn:["Sadece dağ köyleri turu yaparsan uygun."] },
+  { key:"good", cat:"food", emoji:"🌅", name:"Kalamies", where:"Kokkari · deniz kenarı", rate:"4.3",
+    lat:37.7778, lng:26.8948, phone:"+302273092577",
+    desc:"Gün batımı + Ege rüzgârı. Izgara kalamar, balık tabağı, saganaki.",
+    facts:["🦑 Izgara kalamar","🕕 Açılış 18:30"], tips:["Sahilde yer kapmaya çalış.","Hesap sonu ikram Samos şarabı gelebilir."], warn:[] },
+  { key:"good", cat:"food", emoji:"🍷", name:"Remataki", where:"Kokkari · deniz kenarı", rate:"4.3",
+    lat:37.7780, lng:26.8930, phone:null,
+    desc:"Musakka (~15€), kalamar (~17€), ev şarabı. Bu yıl daha çok beğenmişler.",
+    facts:["🍆 Musakka","🛋️ Şezlong seti 6€"], tips:[], warn:[] },
+  { key:"good", cat:"food", emoji:"🪑", name:"Blue Chairs", where:"Vourliotes köyü", rate:"4.5",
+    lat:37.7785, lng:26.8400, phone:null,
+    desc:"Manzaralı köy tavernası — deniz ürünleri + güveç yemekleri, kahve.",
+    facts:["🏔️ Köy manzarası"], tips:["Dağ köyleri turunda Manolates'le birlikte."], warn:[] },
+  { key:"good", cat:"food", emoji:"🧀", name:"Delikonsept", where:"Pythagorion", rate:"4.6",
+    lat:37.6900, lng:26.9430, phone:null,
+    desc:"Şarküteri + gurme + şaraplar. Peynir/şarap tadımı ücretsiz, yediğini ödüyorsun.",
+    facts:["🧀 Peynir-şarap tadımı","🪑 Sadece 3 masa"], tips:["Instagram'dan DM atıp rezervasyon yap."], warn:[] },
+  { key:"good", cat:"food", emoji:"🍕", name:"Pepino", where:"Pythagorion", rate:"4.5",
+    lat:37.6902, lng:26.9420, phone:null,
+    desc:"Ara sokakta şirin İtalyan — pizza (10-15 çeşit) + makarna. Çoğunlukla Avrupalılar.",
+    facts:["🍕 İtalyan pizza"], tips:[], warn:[] },
+  { key:"cafe", cat:"cafe", emoji:"🍓", name:"Face Cafe Bar", where:"Kokkari", rate:"4.6",
+    lat:37.7782, lng:26.8915, phone:null,
+    desc:"Gezginlerin favori sahil barı. Gerçek çilekten, blenderda kocaman çilekli mojito.",
+    facts:["🍓 Çilekli mojito","🌊 Deniz kenarı"], tips:["Akşam keyfi için birebir."], warn:[] },
+  { key:"cafe", cat:"cafe", emoji:"🍳", name:"Wave Cafe", where:"Kokkari", rate:"4.5",
+    lat:37.7786, lng:26.8908, phone:null,
+    desc:"Kahvaltı yeri, Kokkari'nin iki yakasını da görüyor. İsimli kahvaltı tabakları, fetalı omlet.",
+    facts:["☕ Freddo ~3€","🍳 Büyük porsiyon"], tips:["2 tabak 2 kişiye yeter."], warn:[] },
+  { key:"cafe", cat:"cafe", emoji:"🥐", name:"Börekçi", where:"Pythagorion", rate:"—",
+    lat:37.6899, lng:26.9426, phone:null,
+    desc:"Meşhur börekler: kremalı-tarçınlı (~3.80€) ve fetalı. Kapış kapış gidiyor.",
+    facts:["🥐 Kremalı-tarçınlı 3.80€"], tips:["Ana caddede, Pisagor heykeli yakını."], warn:[] }
+];
+
+const mapPoints = [
+  {name:"Pythagorion (üs)", cat:"base", emoji:"🏠", lat:37.6899, lng:26.9426, region:"Güney", sub:"Konakladığınız kasaba · börek · Blue Street"},
+  {name:"Vathy Limanı", cat:"base", emoji:"⛴️", lat:37.7572, lng:26.9705, region:"Doğu", sub:"Varış / dönüş + Aramis araç"},
+  {name:"Tsamadou", cat:"beach", emoji:"💎", lat:37.7859, lng:26.8727, region:"Kuzey", sub:"İkonik koy · 2. gün (kuzey turu)"},
+  {name:"Kokkari", cat:"town", emoji:"🐟", lat:37.7789, lng:26.8912, region:"Kuzey", sub:"Balıkçı köyü · 2. gün öğle/akşam"},
+  {name:"Aiolos ⭐", cat:"food", emoji:"🐙", lat:37.8084, lng:26.8161, region:"Kuzey", sub:"Favori taverna · 2. gün"},
+  {name:"Manolates", cat:"village", emoji:"🏺", lat:37.7848, lng:26.8263, region:"Dağ köyleri", sub:"El yapımı seramik · 2. gün"},
+  {name:"Psili Ammos ⭐", cat:"beach", emoji:"🏝️", lat:37.7078, lng:27.0175, region:"Güneydoğu", sub:"En sakin kumlu plaj · 1/4. gün"},
+  {name:"Eupalinos Tüneli ⭐", cat:"village", emoji:"🛠️", lat:37.6942, lng:26.9330, region:"Güney", sub:"Antik jeodezi harikası · 3. gün"},
+  {name:"Heraion", cat:"village", emoji:"🏛️", lat:37.6735, lng:26.8880, region:"Güney", sub:"UNESCO antik alan · 3. gün"},
+  {name:"Yennis Özar ⭐", cat:"food", emoji:"🎶", lat:37.7520, lng:26.9760, region:"Doğu", sub:"Canlı müzik · 3. gün akşam"},
+  {name:"Şarap Müzesi", cat:"town", emoji:"🍷", lat:37.7501, lng:26.9617, region:"Doğu", sub:"3 tadım · 4. gün"}
+];
+
+const checklist = [
+  {t:"Aiolos rezervasyon", s:"2. gün (kuzey turu) öğle/akşam"},
+  {t:"Yennis Özar rezervasyon", s:"3. gün Pzt — canlı müzik, ŞART"},
+  {t:"Delikonsept (opsiyonel)", s:"Instagram'dan DM"},
+  {t:"Otel (Pythagorion / güney)", s:"3 gece (11–14 Tem) — önceden"},
+  {t:"Araba (Aramis)", s:"Vathy limanı, teslim+iade"},
+  {t:"Çevrimdışı harita indir", s:"Google/Apple Maps · Samos"},
+  {t:"Euro nakit + e-SIM", s:"küçük tavernalar kart almayabilir"},
+  {t:"Pasaport 90+ gün + kapı vizesi", s:"feribot başvurusunda"}
+];
+
+const catColor = {base:"#D9583F", beach:"#1E7A93", food:"#E3A53A", cafe:"#6E7B4E", town:"#11343E", village:"#6E7B4E"};
+
+/* ---------- RENDER: PROGRAM ---------- */
+function renderDays(){
+  document.getElementById("daysHost").innerHTML = days.map((d,i)=>`
+    <div class="day${i===0?' open':''}">
+      <div class="day-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="day-no ${d.kind}">${d.no}</div>
+        <div class="day-meta">
+          <p class="day-date">${d.dow}</p>
+          <p class="day-title">${d.title}</p>
+        </div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="day-body">
+        <p class="day-theme">${d.theme}</p>
+        ${d.steps.map(s=>`
+          <div class="step">
+            <div class="step-time">${s.t}</div>
+            <div class="step-body">
+              <p class="step-title">${s.ti} <span class="tag ${s.tag}">${({swim:'yüzme',eat:'yemek',see:'gez',move:'ulaşım',star:'⭐ favori'})[s.tag]}</span></p>
+              <p class="step-desc">${s.d}</p>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>`).join("");
+}
+
+/* ---------- RENDER: place card ---------- */
+function placeCard(p, idx, kind){
+  const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+  const did = `${kind}-${idx}`;
+  const done = store.get("done-"+did)==="1";
+  const banner = p.img
+    ? `<div class="card-banner ${p.cat}"><img src="${p.img}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="card-emoji">${p.emoji}</span>${p.rate&&p.rate!=='—'?`<span class="card-rate">★ ${p.rate}</span>`:''}<div class="card-name-ov"><h3>${p.name}</h3><span class="where">${p.where}</span></div></div>`
+    : `<div class="card-banner ${p.cat}"><span class="card-emoji">${p.emoji}</span>${p.rate&&p.rate!=='—'?`<span class="card-rate">★ ${p.rate}</span>`:''}<div class="card-name-ov"><h3>${p.name}</h3><span class="where">${p.where}</span></div></div>`;
+  return `
+  <div class="card" data-key="${p.key}">
+    ${p.must?'<span class="badge-must">⭐ FAVORİ</span>':''}
+    ${banner}
+    <div class="card-pad">
+      <p class="card-desc">${p.desc}</p>
+      <div class="facts">${(p.facts||[]).map(f=>`<span class="fact">${f}</span>`).join("")}</div>
+      ${(p.tips||[]).map(t=>`<p class="note-line tip">${t}</p>`).join("")}
+      ${(p.warn||[]).map(w=>`<p class="note-line warn">${w}</p>`).join("")}
+      <div class="actions">
+        <a class="btn btn-map" href="${dirUrl}" target="_blank" rel="noopener">📍 Yol Tarifi</a>
+        ${p.phone?`<a class="btn btn-call" href="tel:${p.phone}">📞 Ara</a>`:''}
+        <button class="btn btn-done ${done?'on':''}" onclick="toggleDone('${did}',this)" aria-label="Gittik">${done?'✓':'○'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function toggleDone(id, el){
+  const now = store.get("done-"+id)==="1";
+  store.set("done-"+id, now?"0":"1");
+  el.classList.toggle("on", !now); el.textContent = now?"○":"✓";
+}
+
+/* ---------- RENDER: plaj / yemek with filter ---------- */
+function renderFiltered(host, pills, data, kind, groups, def){
+  const pe = document.getElementById(pills);
+  pe.innerHTML = groups.map((g,i)=>`<button class="pill${g.k===def?' on':''}" data-k="${g.k}">${g.l}</button>`).join("");
+  const draw = (k)=>{ document.getElementById(host).innerHTML =
+    data.filter(p=>k==='all'||p.key===k).map((p,i)=>placeCard(p,i,kind)).join(""); };
+  pe.querySelectorAll(".pill").forEach(b=>b.onclick=()=>{
+    pe.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); draw(b.dataset.k);
+  });
+  draw(def);
+}
+
+/* ---------- RENDER: MAP ---------- */
+function renderMap(){
+  // projection from lat/lng bbox to svg
+  const pts = mapPoints;
+  const lons = pts.map(p=>p.lng), lats = pts.map(p=>p.lat);
+  const minLon=Math.min(...lons)-0.02, maxLon=Math.max(...lons)+0.02;
+  const minLat=Math.min(...lats)-0.015, maxLat=Math.max(...lats)+0.02;
+  const W=900,H=320, padX=46, padY=64;
+  const px=lon=> padX + (lon-minLon)/(maxLon-minLon)*(W-2*padX);
+  const py=lat=> (H-padY) - (lat-minLat)/(maxLat-minLat)*(H-2*padY);
+
+  // stylized island silhouette (schematic) spanning the bbox
+  const island = `M ${px(minLon+0.01)} ${py(minLat+0.05)}
+    C ${px(minLon+0.04)} ${py(maxLat-0.01)}, ${px(minLon+0.13)} ${py(maxLat+0.005)}, ${px(minLon+0.20)} ${py(maxLat-0.02)}
+    C ${px(minLon+0.27)} ${py(maxLat+0.004)}, ${px(maxLon-0.16)} ${py(maxLat+0.006)}, ${px(maxLon-0.09)} ${py(maxLat-0.03)}
+    C ${px(maxLon-0.03)} ${py(maxLat-0.05)}, ${px(maxLon-0.005)} ${py(maxLat-0.08)}, ${px(maxLon)} ${py(minLat+0.12)}
+    C ${px(maxLon-0.02)} ${py(minLat+0.04)}, ${px(maxLon-0.12)} ${py(minLat+0.02)}, ${px(maxLon-0.22)} ${py(minLat+0.05)}
+    C ${px(minLon+0.3)} ${py(minLat-0.01)}, ${px(minLon+0.12)} ${py(minLat+0.01)}, ${px(minLon+0.01)} ${py(minLat+0.05)} Z`;
+
+  const pins = pts.map(p=>{
+    const x=px(p.lng), y=py(p.lat), c=catColor[p.cat];
+    const star = p.name.includes("⭐");
+    return `<g class="mp">
+      <circle cx="${x}" cy="${y}" r="${star?9:7}" fill="${c}" stroke="#fff" stroke-width="2"/>
+      ${star?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${c}" stroke-width="1.5" opacity=".5"/>`:''}
+    </g>`;
+  }).join("");
+
+  // labels (offset, small) — only key ones to avoid clutter
+  const keyLabels = ["Pythagorion (üs)","Vathy Limanı","Aiolos ⭐","Psili Ammos ⭐","Kokkari","Manolates"];
+  const labels = pts.filter(p=>keyLabels.includes(p.name)).map(p=>{
+    const x=px(p.lng), y=py(p.lat);
+    const right = p.lng < (minLon+maxLon)/2;
+    const tx = right? x+12 : x-12;
+    const anc = right? "start":"end";
+    const nm = p.name.replace(" ⭐","").replace(" (üs)","");
+    return `<text x="${tx}" y="${y+3.5}" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0E4D5C" text-anchor="${anc}" style="paint-order:stroke;stroke:#EAF6F8;stroke-width:3px">${nm}</text>`;
+  }).join("");
+
+  document.getElementById("islandMap").innerHTML = `
+    <defs>
+      <linearGradient id="isl" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EBDFBF"/><stop offset="1" stop-color="#D8C79A"/>
+      </linearGradient>
+    </defs>
+    <text x="${W-14}" y="26" text-anchor="end" font-family="Space Mono, monospace" font-size="11" letter-spacing="2" fill="#0E4D5C" opacity=".55">SAMOS · ŞEMATİK</text>
+    <path d="${island}" fill="url(#isl)" stroke="#fff" stroke-width="3" opacity=".96"/>
+    <path d="${island}" fill="none" stroke="#C2AE7E" stroke-width="1"/>
+    <text x="${W-14}" y="${H-16}" text-anchor="end" font-family="Fraunces, serif" font-size="13" fill="#0E4D5C" opacity=".5">↦ Türkiye sahili</text>
+    ${pins}${labels}`;
+}
+
+/* ---------- RENDER: pins list grouped by region ---------- */
+function renderPins(){
+  const order=["Kuzey","Dağ köyleri","Güney","Doğu","Güneydoğu","Batı"];
+  const byReg={}; mapPoints.forEach(p=>{(byReg[p.region]=byReg[p.region]||[]).push(p)});
+  document.getElementById("pinHost").innerHTML = order.filter(r=>byReg[r]).map(r=>`
+    <h3 class="region-h">${r}</h3>
+    ${byReg[r].map(p=>`
+      <a class="pin-row" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">
+        <span class="pin-dot" style="background:${catColor[p.cat]}">${p.emoji}</span>
+        <span class="pin-info"><p class="pin-name">${p.name}</p><p class="pin-sub">${p.sub}</p></span>
+        <span class="pin-go">YOL ▸</span>
+      </a>`).join("")}
+  `).join("");
+}
+
+/* ---------- RENDER: checklist + notes ---------- */
+function renderChecklist(){
+  document.getElementById("checkHost").innerHTML = checklist.map((c,i)=>{
+    const on = store.get("chk-"+i)==="1";
+    return `<div class="check ${on?'on':''}" onclick="toggleChk(${i},this)">
+      <div class="check-box">✓</div>
+      <div class="check-txt">${c.t}<small>${c.s}</small></div>
+    </div>`;
+  }).join("");
+}
+function toggleChk(i, el){
+  const now = store.get("chk-"+i)==="1";
+  store.set("chk-"+i, now?"0":"1"); el.classList.toggle("on", !now);
+}
+function initNotes(){
+  const ta=document.getElementById("notes"); ta.value = store.get("notes")||"";
+  let tmr; ta.addEventListener("input",()=>{ clearTimeout(tmr);
+    document.getElementById("savedTip").textContent="yazılıyor…";
+    tmr=setTimeout(()=>{ store.set("notes",ta.value);
+      document.getElementById("savedTip").textContent="✓ kaydedildi"; },500); });
+}
+
+/* ---------- COUNTDOWN ---------- */
+function countdown(){
+  const start=new Date("2026-07-11T08:00:00+03:00");
+  const end=new Date("2026-07-14T18:00:00+03:00");
+  const now=new Date();
+  const num=document.getElementById("countNum"), lbl=document.getElementById("countLbl");
+  if(now<start){
+    const d=Math.ceil((start-now)/86400000);
+    num.textContent=d; lbl.textContent=d===1?"gün kaldı":"gün kaldı";
+  } else if(now<=end){
+    const gun=Math.floor((now-start)/86400000)+1;
+    num.textContent=gun+"/4"; lbl.textContent="bugün";
+  } else { num.textContent="♥"; lbl.textContent="bitti"; }
+}
+
+/* ---------- NAV ---------- */
+function initNav(){
+  document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    b.classList.add("on");
+    document.getElementById("v-"+b.dataset.v).classList.add("active");
+    window.scrollTo({top:0,behavior:"instant"});
+  });
+}
+
+/* ---------- INIT ---------- */
+renderDays();
+renderFiltered("plajHost","plajPills",beaches,"plaj",
+  [{k:"all",l:"Hepsi"},{k:"best",l:"⭐ En sakin (güneydoğu)"},{k:"kuzey",l:"Kuzey (Kokkari)"},{k:"bati",l:"Batı"}],"all");
+renderFiltered("yemekHost","yemekPills",food,"yemek",
+  [{k:"all",l:"Hepsi"},{k:"must",l:"⭐ Mutlaka"},{k:"good",l:"Tavernalar"},{k:"cafe",l:"Kafe & içecek"}],"all");
+renderMap(); renderPins(); renderChecklist(); initNotes(); countdown(); initNav();
+</script>
+</body>
+</html>
